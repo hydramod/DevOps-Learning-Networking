@@ -20,15 +20,7 @@ This README documents the work completed for the networking assignment:
 
 ## 1) Architecture
 
-```
-User Browser ──HTTP:80──► Route 53
-  ├─ A: alistechlab.click → 50.17.97.179
-  └─ CNAME: nginx.alistechlab.click → alistechlab.click  (or A → 50.17.97.179)
-                                   │
-                                   ▼
-                           EC2 (Amazon Linux 2023, t3.micro)
-                               └─ NGINX :80
-```
+![Route 53 to EC2 to NGINX architecture](docs/diagrams/nginx-ec2-route53.png)
 
 Traffic is allowed by the EC2 **security group** (HTTP open to world, SSH limited to my IP).
 
@@ -85,10 +77,40 @@ sudo systemctl enable --now nginx
 
 ```bash
 sudo tee /usr/share/nginx/html/index.html >/dev/null <<'HTML'
-<!doctype html><title>Ali’s Tech Lab</title>
-<h1>NGINX is up on Amazon Linux 2023</h1>
-<p>Domain: alistechlab.click • Port 80 • EC2 t3.micro</p>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Welcome to nginx! | Ali’s Tech Lab</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto; font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, the nginx web server is successfully installed and working. Further configuration is required.</p>
+
+<p>For online documentation and support please refer to
+<a href="http://nginx.org/">nginx.org</a>.<br/>
+Commercial support is available at
+<a href="http://nginx.com/">nginx.com</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+
+<hr/>
+
+<h2>Ali’s Tech Lab</h2>
+<p>
+Domain: <a href="http://alistechlab.click">alistechlab.click</a><br/>
+Subdomain: <a href="http://nginx.alistechlab.click">nginx.alistechlab.click</a><br/>
+Platform: Amazon Linux 2023 on EC2 t3.micro<br/>
+Serving from: <code>/usr/share/nginx/html</code> on port 80
+</p>
+</body>
+</html>
 HTML
+
 sudo systemctl reload nginx
 ```
 
